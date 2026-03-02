@@ -1,0 +1,331 @@
+:root {
+    --primary: #2563eb;
+  }
+  
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    overflow-x: hidden;
+  }
+
+  
+  #stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(ellipse at bottom, #0b1d3a 0%, #000000 100%);
+  }
+  
+  
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 30px;
+    position: relative;
+  }
+  
+  .nav-left {
+    font-weight: bold;
+    font-size: 20px;
+  }
+  
+  .nav-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 22px;
+    font-weight: bold;
+  }
+  
+  .nav-right {
+    display: flex;
+  }
+  
+  
+  .hero {
+    text-align: center;
+    padding: 60px 20px;
+    text-shadow: 0 0 15px rgba(255,255,255,0.5);
+  }
+  
+  
+  .controls {
+    text-align: center;
+    margin: 20px;
+  }
+  
+  .controls input {
+    padding: 8px;
+    margin: 5px;
+    border-radius: 6px;
+    border: none;
+  }
+  
+  
+  .btn {
+    padding: 8px 14px;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+  
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+  }
+  
+  .btn-secondary {
+    background: #334155;
+    color: white;
+  }
+  
+  
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px;
+  }
+  
+  .card {
+    backdrop-filter: blur(6px);
+    background: rgba(15, 23, 42, 0.6);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  
+  .card:hover {
+    transform: scale(1.03);
+  }
+  
+  .card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+  
+  .card-content {
+    padding: 15px;
+  }
+  
+  
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  
+  .modal.active {
+    display: flex;
+  }
+  
+  .modal-content {
+    backdrop-filter: blur(10px);
+    background: rgba(10, 15, 30, 0.95);
+    padding: 25px;
+    max-width: 800px;
+    width: 100%;
+    border-radius: 12px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+  }
+  
+  .close-btn {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    background: none;
+    color: white;
+    font-size: 18px;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: center;
+  }
+  
+  
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--primary);
+    padding: 12px 20px;
+    border-radius: 6px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .toast.show {
+    opacity: 1;
+  }
+
+
+.hero h2 {
+  font-size: 42px;
+  font-weight: bold;
+  text-align: center;
+
+  background: linear-gradient(
+    90deg,
+    #00f0ff,
+    #ff00c8,
+    #9d00ff,
+    #00f0ff
+  );
+
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: galaxyMove 6s ease infinite;
+}
+
+@keyframes galaxyMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.space-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 40px 0;
+  animation: fadeIn 0.5s ease;
+}
+
+.planet {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #00f0ff, #001f3f);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+  margin-bottom: 20px;
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.dots::after {
+  content: '';
+  animation: dotsAnimation 1.5s infinite;
+}
+
+@keyframes dotsAnimation {
+  0% { content: ''; }
+  33% { content: '.'; }
+  66% { content: '..'; }
+  100% { content: '...'; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
+.logo-nasa {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(
+    90deg,
+    #00f0ff,
+    #6a00ff,
+    #ff00c8,
+    #00f0ff
+  );
+  background-size: 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: galaxyFlow 6s linear infinite;
+}
+
+.logo-sub {
+  font-size: 22px;
+  font-weight: 700;
+  background: linear-gradient(
+    90deg,
+    #ffffff,
+    #00f0ff,
+    #ffffff
+  );
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: galaxyFlow 8s linear infinite;
+}
+
+@keyframes galaxyFlow {
+  0% { background-position: 0% }
+  100% { background-position: 200% }
+}
+
+.nav-left,
+.hero h2,
+.nav-center {
+  font-family: 'Orbitron', sans-serif;
+}
+
+.nav-left,
+.hero h2 {
+  background: linear-gradient(
+    90deg,
+    #ffffff,
+    #9d00ff,
+    #00f0ff,
+    #ffffff
+  );
+
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: cosmicShift 6s ease infinite;
+}
+
+.nav-left {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.hero h2 {
+  font-size: 48px;
+  font-weight: 800;
+}
+
+@keyframes cosmicShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
